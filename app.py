@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
@@ -22,7 +21,6 @@ st.set_page_config(
     layout="wide"
 )
 
-
 # Sidebar
 st.sidebar.title("📚 Human Capital Promotion")
 st.sidebar.info(
@@ -30,14 +28,12 @@ st.sidebar.info(
 This application predicts whether an employee is likely to be promoted based on several employee characteristics using a Logistic Regression model.
 """
 )
-
 st.sidebar.success("Model : Logistic Regression")
-
 
 # Header
 st.title("📈 Employee Promotion Prediction")
 st.markdown(
-"""
+    """
 Predict employee promotion opportunities using Machine Learning.
 
 Fill in the employee information below and click **Predict Promotion**.
@@ -47,13 +43,11 @@ Fill in the employee information below and click **Predict Promotion**.
 # =========================
 # Input Form
 # =========================
-
 with st.expander("📝 Employee Information", expanded=True):
 
     col1, col2 = st.columns(2)
 
     with col1:
-
         department = st.selectbox(
             "Department",
             [
@@ -78,28 +72,34 @@ with st.expander("📝 Employee Information", expanded=True):
             ]
         )
 
+        gender_labels = {"m": "Male", "f": "Female"}
         gender = st.radio(
             "Gender",
-            ["m", "f"],
+            options=["m", "f"],
+            format_func=lambda x: gender_labels[x],
             horizontal=True
         )
 
+        recruitment_labels = {
+            "sourcing": "Sourcing",
+            "referred": "Referred",
+            "other": "Other"
+        }
         recruitment_channel = st.selectbox(
             "Recruitment Channel",
-            [
-                "sourcing",
-                "referred",
-                "other"
-            ]
+            options=["sourcing", "referred", "other"],
+            format_func=lambda x: recruitment_labels[x]
         )
 
-        region = st.text_input(
+        region_options = [f"region_{i}" for i in range(1, 35)]
+        region = st.selectbox(
             "Region",
-            value="region_7"
+            options=region_options,
+            index=6,  # Default: region_7
+            format_func=lambda x: x.replace("_", " ").title()
         )
 
     with col2:
-
         age = st.slider(
             "Age",
             18,
@@ -123,7 +123,7 @@ with st.expander("📝 Employee Information", expanded=True):
         )
 
         length_of_service = st.slider(
-            "Length of Service",
+            "Length of Service (Years)",
             1,
             40,
             8
@@ -138,22 +138,23 @@ with st.expander("📝 Employee Information", expanded=True):
 
         awards_won = st.toggle("Awards Won")
 
+# =========================
 # Prediction Button
-
+# =========================
 if st.button("🚀 Predict Promotion", use_container_width=True):
 
     data = pd.DataFrame({
-        "department":[department],
-        "region":[region],
-        "education":[education],
-        "gender":[gender],
-        "recruitment_channel":[recruitment_channel],
-        "no_of_trainings":[no_of_trainings],
-        "age":[age],
-        "previous_year_rating":[previous_year_rating],
-        "length_of_service":[length_of_service],
-        "awards_won":[1 if awards_won else 0],
-        "avg_training_score":[avg_training_score]
+        "department": [department],
+        "region": [region],
+        "education": [education],
+        "gender": [gender],
+        "recruitment_channel": [recruitment_channel],
+        "no_of_trainings": [no_of_trainings],
+        "age": [age],
+        "previous_year_rating": [previous_year_rating],
+        "length_of_service": [length_of_service],
+        "awards_won": [1 if awards_won else 0],
+        "avg_training_score": [avg_training_score]
     })
 
     # Label Encoding
@@ -163,18 +164,15 @@ if st.button("🚀 Predict Promotion", use_container_width=True):
 
     # Prediction
     with st.spinner("Predicting..."):
-
         prediction = loaded_model.predict(data)[0]
         probability = loaded_model.predict_proba(data)[0][1]
 
     st.divider()
-
     st.subheader("📊 Prediction Result")
 
-    c1, c2 = st.columns([1,1])
+    c1, c2 = st.columns([1, 1])
 
     with c1:
-
         if prediction == 1:
             st.success("🎉 Employee is predicted to be PROMOTED")
             st.balloons()
@@ -189,12 +187,11 @@ if st.button("🚀 Predict Promotion", use_container_width=True):
         st.progress(float(probability))
 
     with c2:
-
         st.markdown("### 📋 Employee Summary")
 
         st.dataframe(
             pd.DataFrame({
-                "Feature":[
+                "Feature": [
                     "Department",
                     "Region",
                     "Education",
@@ -207,12 +204,12 @@ if st.button("🚀 Predict Promotion", use_container_width=True):
                     "Awards Won",
                     "Training Score"
                 ],
-                "Value":[
+                "Value": [
                     department,
-                    region,
+                    region.replace("_", " ").title(),
                     education,
-                    gender,
-                    recruitment_channel,
+                    gender_labels[gender],
+                    recruitment_labels[recruitment_channel],
                     no_of_trainings,
                     age,
                     previous_year_rating,
