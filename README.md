@@ -13,10 +13,10 @@ Membantu tim Human Capital melakukan *screening* awal kandidat promosi berdasark
 ### Prasyarat Lingkungan
 - **Python:** `3.12.x` (direkomendasikan untuk kompatibilitas Streamlit & scikit-learn)
 - **Dependencies (`requirements.txt`):
-  - `streamlit`[cite: 39]
-  - `pandas`[cite: 39]
-  - `joblib`[cite: 39]
-  - `scikit-learn`[cite: 39]
+  - `streamlit`
+  - `pandas`
+  - `joblib`
+  - `scikit-learn`
 
 ### Menjalankan Secara Lokal
 ```bash
