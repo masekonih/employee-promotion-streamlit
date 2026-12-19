@@ -49,8 +49,8 @@ streamlit run app.py
 ## 3. Asumsi dan Keterbatasan
 
 - **Bukan keputusan HR final:** Output model berfungsi sebagai pendukung keputusan awal, bukan pengganti *calibration meeting*, penilaian kompetensi perilaku, atau kebijakan kuota organisasi.
-- **Ketergantungan pada artefak encoder:** Setiap kategori input harus sesuai dengan kelas yang dikenal oleh masing-masing `LabelEncoder` saat pelatihan; kategori baru yang tidak terlihat dapat memicu *error* saat `transform`[cite: 27, 36].
-- **Linearitas Logistic Regression:** Hubungan non-linear atau interaksi kompleks antar fitur HR mungkin kurang tertangkap dibanding model *tree-based* / *ensemble*[cite: 28, 39].
+- **Ketergantungan pada artefak encoder:** Setiap kategori input harus sesuai dengan kelas yang dikenal oleh masing-masing `LabelEncoder` saat pelatihan; kategori baru yang tidak terlihat dapat memicu *error* saat `transform`
+- **Linearitas Logistic Regression:** Hubungan non-linear atau interaksi kompleks antar fitur HR mungkin kurang tertangkap dibanding model *tree-based* / *ensemble*.
 - **Kebersihan teks UI:** Pada `app.py`, ada beberapa detail kecil yang bisa dirapikan di pembaruan berikutnya (mis. `format_func` `region` yang memakai `replace("", "")` alih-alih `"_"`, serta label ringkasan `Ago`)
 
 ## 4. Hasil Evaluasi Model dan Cara Membacanya
