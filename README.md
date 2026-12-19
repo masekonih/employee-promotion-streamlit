@@ -5,6 +5,20 @@ Aplikasi web interaktif berbasis **Streamlit** untuk memprediksi peluang promosi
 - **Live App:** `https://masekonih-promotion-app.streamlit.app`
 - **Repository:** `https://github.com/masekonih/employee-promotion-streamlit`
 
+## Ringkasan Pemodelan
+
+- **Domain:** Human Capital / HR Analytics (prediksi peluang promosi karyawan)
+- **Algoritma:** Logistic Regression (`model_logreg.pkl`)
+- **Preprocessing:** Lima `LabelEncoder` terpisah (`department`, `region`, `education`, `gender`, `recruitment_channel`)
+- **Pendekatan:** Klasifikasi berbasis profil demografis, masa kerja, pelatihan, penghargaan, dan penilaian tahun sebelumnya
+
+## Isi Repositori
+
+- `app.py` — Aplikasi web Streamlit untuk simulasi kelayakan promosi dan ringkasan profil karyawan.
+- `model_logreg.pkl` — Model Logistic Regression terlatih.
+- `label_encoder_*.pkl` — Lima file encoder kategori yang dipakai saat inferensi.
+- `requirements.txt` — Daftar dependensi paket Python (`streamlit`, `pandas`, `joblib`, `scikit-learn`).
+
 ## 1. Tujuan, Cara Menjalankan & Versi Library
 
 ### Tujuan
